@@ -27,12 +27,12 @@ function [practical, physical, code, pk] = tetraEnvelope(pp,aa=[0:5:359],za=[0:5
     practical = physical;
     code = int16(physical);
     p = tetraGetParams(pp);
-    pk = p.k;
+    pk = p.kin;
     r = mean(pp.delta_radius)/2;
     r1=r;
     if bitand(tetra.plotFlags,4), disp('#r     angle    tower    reason'); end
     for zi=1:nz
-        z = za(zi);
+      z = za(zi);
         for ai=1:na
             a = aa(ai);
             %fprintf(1,'delta_angle=%d, %dmm above bed\n',a,z);
@@ -64,8 +64,11 @@ function r = physLimit(pk,z,a,rPrev)
     sa = sind(a);
     r = rPrev;
     do
-        r = r-1;
+      r = r-1;
         tet = cart2tetra(pk,[r*ca,r*sa,z]);
+	if r < 10
+	  keyboard
+	end
     until(isreal(tet))
     rLo = r;
     r = rPrev;

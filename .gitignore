@@ -1,2 +1,12 @@
 Drawings/*.stl
 Drawings/*.gcode
+Drawings/*.3mf
+Drawings/*.dxf
+Drawings/*.PDF
+Drawings/*.pdf
+Drawings/*.jpg
+Drawings/*.STEP
+Drawings/*.STL
+Drawings/GearedNemaExtruder
+*~
+

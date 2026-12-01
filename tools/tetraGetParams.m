@@ -45,7 +45,7 @@ function tp=tetraGetParams(p0)
         tp.kin = p0;
         tp.cfg = tetraDefinitionParams(p0);
     end
-    if norm(tp.cfg.position_endstops) > norm([490,490,490])
+    if norm(tp.cfg.position_endstops) > 1400 % norm([490,490,490])
         keyboard
     end
 end

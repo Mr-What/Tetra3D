@@ -22,8 +22,8 @@ horn_width=50+10;
 // Parameters for wheeled base
 base_thickness = 11; // wheel carriage level thickness
 
-//wheel_radius = 11.9;  // larger v-slot wheel
-wheel_radius = 15.23/2; // openbuilds solid low-profile v delrin wheels
+wheel_radius = 11.9;  // larger v-slot wheel
+//wheel_radius = 15.23/2; // openbuilds solid low-profile v delrin wheels
 wheel_slot_penetration = 1.75; // wheel rides this far inside slot
 wheel_dx = extrusion_width/2+wheel_radius-wheel_slot_penetration;
 
@@ -48,9 +48,13 @@ mobileWheelMount(0);
 
 %overlays();  // Show wheels, belts, etc.
 
+//%translate([-30,0,-5.5]) cube(5.5); // measure wheel space from carriage
+
 //difference() { endstopPad(); wheelBase(); #translate([-20,0,0]) cube(50);}
 
-
+//%translate([0,0,20]) cube([60,10,10],center=true);  // check horn width
+//translate([-6,-50,-.5]) cube([12,8,14.6+.5]); // check distance of belt to extrusion
+// belt 15mm from extrusion
 
 module frogCarriage() {
   difference() {
@@ -87,7 +91,7 @@ module ballJointMountHorns() {
     difference() {
       intersection() {
         rodMountHorn(horn_width);  // tip separation distance, mm
-        cube([51,16,hornAxisHeight*2],center=true);
+        cube([88,16,hornAxisHeight*2],center=true);
       }
       translate([-2,0,0]) cube([16,50,22],center=true);
     }
@@ -135,8 +139,8 @@ module wheelAxleHole(dHeadRad) {
     cylinder(h=9,r1=m3_head_radius-.1+dHeadRad,
                  r2=m3_head_radius+.5+dHeadRad,$fn=30);
 }
-module wheelAxleHole5(dHeadRad) {
-  translate([0,0,-40]) cylinder(h=60,r=m5rad,$fn=13);
+module wheelAxleHole5(dHeadRad=0,fuzz=0) {
+  translate([0,0,-40]) cylinder(h=60,r=m5rad+fuzz,$fn=13);
   cylinder(h=11,r1=m5_head_radius-.1+dHeadRad,
                   r2=m5_head_radius+.5+dHeadRad,$fn=30);
 }
@@ -149,13 +153,13 @@ br = 7 + 2*dilation;
         rotate([0,90,0]) for (a=[-1,1]) {
           translate([0,boltSep*a,0])
             intersection() {
-              cylinder(h=18+99*abs(dilation),r=bthick*0.55,$fn=6);
+              cylinder(h=18+99*abs(dilation),r=bthick*0.55,$fn=RES);
               cube([bthick,20,60],center=true);
             }
         }
     }
     if (dilation==0) { // this is the ACTUAL mount, not a socket, add screw holes
-      translate([0,0,bthick-5.1]) wheelAxleHole5(0);
+      #translate([0,0,bthick-5.1]) wheelAxleHole5(-.1,-.1);
       translate([0,0,bthick/2  ]) rotate([0,90,0]) {
         for (i=[-boltSep,boltSep]) {
           translate([0,i,-1]) wheelAxleHole(-0.1);
@@ -238,7 +242,7 @@ module endstopPad() translate([0,0,8]) mirrorY(24) rotate([-90,0,0]) hull() {
 module wheelBaseHoles() {
   for (a=[-wheel_offset,wheel_offset])
     translate([-wheel_dx,a,base_thickness+1]) wheelAxleHole5(0);
-  translate([wheel_dx-1.5,0,0  ]) mobileWheelMount(.15); // dilated version for main slot
+  translate([wheel_dx-1.5,0,0  ]) mobileWheelMount(.1); // dilated version for main slot
   // raise supported ceiling a bit, since it is hard to clen supports
   translate([wheel_dx+2.3,0,base_thickness-.7])
      cube([22,2*(boltSep+2),2],center=true);
@@ -263,30 +267,12 @@ module vWheelLow() rotate_extrude($fn=RES*2) polygon([
     [2.5,4.5],[6.5,4.5],[7.6,3.2],  [7.6,-3.2],[6.5,-4.5],[2.5,-4.5]]);
 
 // Larger wheel, I think OpenBuilds sells these.
-module vWheel() rotate_extrude($fn=RES*2) polygon([
-    [2.5,5],[10.1,5],[11.9,3.25],   [11.9,-3.25],[10.1,-5],[2.5,-5]]);
-
-// support structures
-*color("Cyan") {
-  translate([ 22.3,0,base_thickness+.2])                 scale([0.5,0.6,0.7]) earBrace();
-  translate([-22.3,0,base_thickness+.2]) mirror([1,0,0]) scale([0.5,0.6,0.7]) earBrace();
-
-  // under horn.  Slightly different heights for mobile clearance
-  translate([19.5,0,0]) rotate([0,0,90]) supportPillar(0,0,base_thickness+.2,r=1,xscale=5);
-
-
-  for (i=[-1,1]) {
-    supportPillar(24*i,0,12.2,r=1.5);  // under horn earBrace()'s
-
-    // horn overhang
-    supportPillar(13.5 ,11.4*i,base_thickness+.2,r=1,xscale=6,rot=15*i);
-    supportPillar4(10.5  , 10.5  *i,5,4,base_thickness+.2);
-  }
-  supportPillar4(12.6,0,9,15,base_thickness+.2);
-  supportPillar4(12.6,0,5,11,base_thickness+.2);
-  supportPillar4(12.6,0,2, 7,base_thickness+.2);
-  supportPillar(-9.5,0,9,r=1.4,xscale=5,rot=90);
-  supportPillar(-5  ,0,8,r=1.3,xscale=5,rot=90);
+//module vWheel() rotate_extrude($fn=RES*2) polygon([
+//    [2.5,5],[10.1,5],[11.9,3.25],   [11.9,-3.25],[10.1,-5],[2.5,-5]]);
+// This is the wheels I have.  likely same as the above OpenBuilds
+module vWheel() difference() {
+    hull() mirrorZ(3) cylinder(d1=24,d2=21,h=2,$fn=RES);
+    cylinder(d=5,h=11,center=true,$fn=RES/2);
 }
 
 //use <endstop20v.scad>;
