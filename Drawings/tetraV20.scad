@@ -7,8 +7,8 @@ include<tetraV20cfg.scad>
 
 tetraExtrusions();
 
-%translate([0,0,1450]) %circle(d=110,$fn=90);
-%translate([0,0,  71]) %circle(d=380,$fn=90);
+//%translate([0,0,1450]) %circle(d=110,$fn=90);
+#translate([0,0,  71]) circle(d=380+193*0,$fn=90);
 
 c60 = cos(60);
 BaseRadius = c60 * TowerRadius + dBaseRail;  // center of base rail to z axis

@@ -45,6 +45,7 @@ function tp=tetraGetParams(p0)
         tp.kin = p0;
         tp.cfg = tetraDefinitionParams(p0);
     end
+
     if norm(tp.cfg.position_endstops) > 3000
         disp(tp.cfg.position_endstops);
         disp('Very high endstops.  Is this OK?');
