@@ -1,6 +1,6 @@
 ; Make sure this matches the dimple spacing on your plate:
 
-DIMPLE_PROBE_SET SCALE=17  ; mm between dimple centers
+DIMPLE_PROBE_SET SCALE=20 ; 17  ; mm between dimple centers
 
 ;M118 did you set scale? e.g.   DIMPLE_PROBE_SET SCALE=17
 ;M118 did you HOME?

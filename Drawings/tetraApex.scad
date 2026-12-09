@@ -21,8 +21,8 @@ module apex() difference() {
         translate([0,-7.1-8,-18]) rotate([RailTilt-90,0,0]) boltM5(60);
     }
     
-    translate([0,0,-20]) hull() for(a=[-120,0,120]) rotate(a) 
-        translate([0,22.05,0]) pairX(6)
+    #translate([0,0,-20]) hull() for(a=[-120,0,120]) rotate(a) 
+        translate([0,27,0]) pairX(10)
             rotate([RailTilt,0,0]) cylinder(d=10,h=40,$fn=RES/2);
 }
 
@@ -32,7 +32,7 @@ cr=4;
         translate([0,58,0]) rotate([RailTilt,0,0])
             pairX(9) pairZ(11) sphere(r=cr,$fn=RES);
         translate([0,47,-25]) pairX(12) sphere(r=cr,$fn=RES);
-        translate([0,25,-8]) pairX(26) sphere(r=cr,$fn=RES);//cylinder(r=14,h=8,$fn=RES,center=true);
+        translate([0,33,-10]) #pairX(24.9) sphere(r=cr,$fn=RES*3);//cylinder(r=14,h=8,$fn=RES,center=true);
     }
     hull() for(a=[-120,0,120]) rotate(a) 
         translate([0,58.9,.97]) rotate([RailTilt,0,0])

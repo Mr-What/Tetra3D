@@ -1,10 +1,13 @@
-// lower flange to align with motor seems to be about 19mm from extrusion
-// I think this will need about a 32mm M5 bolt
+// 50-60mm tension screw for spring
+// Hopefully, all you will need to do is set BeltClearance
+// for your carriage mount.
+// Printed frog carriage, 6mm belt edge is 15mm from tower face
+// commercial on linear slides, 20mm from tower face
 
 RES=24;
 
+BeltClearance = 15;//20;
 BeltWidth=6;
-BeltClearance = 20;
 CenterHeight = BeltClearance + BeltWidth/2;
 
 CR=2;  // corner radius
@@ -26,24 +29,40 @@ if (VERS == 1) {  // original, bolted fork, dual M3 tensioners
   screwBaseLite();
 } else if (VERS==3) {
   translate([45-10*$t,0,0]) {
-    translate([0,0,23]) { %mirror([0,0,1]) idlerClampLite();
-    idlerClampLite();}}
-  screwBaseLite();
-    
+    translate([0,0,CenterHeight]) { %mirror([0,0,1]) idlerClamp();
+    idlerClamp();}}
+  screwBase(true);
 }
+//#translate([-12-15,0,30]) cube([55,2,2]); // estimate tension screw length
+//#translate([20,0,0]) cube(5); // check if M5 socket head will fit under fork
 
 use <util.scad>;
 
 thickM5 = 4.5;  // for M5-10-12mm socket head
 //thickM5 = 2.5;  // for M5-8mm socket head
 
-module screwBase() difference () { screwBaseBody();
-    translate([2,0,thickM5]) pairX(12) M5socketHeadHole();
-    translate([-3,0,CenterHeight])  // M3 hole
-        rotate([0,-90,0]) M3socketHeadHole();
-    translate([17,0,CenterHeight]) idlerBrace(CR+.1);
-    
-    //translate([10,0,10+23]) cube(20,center=true);
+module screwBase(withSpring=false) difference () { screwBaseBody();
+    if (BeltClearance > 19)
+        translate([-5,0,thickM5]) pairX(17) M5socketHeadHole();
+    else {
+        // fork won't clear M5 bolt head
+        translate([-22,0,thickM5]) M5socketHeadHole();
+        *translate([-2,0,-1]) cylinder(d=5,h=25,$fn=RES/2);
+        // Head barely clears at 2.47 above rail
+        translate([15,0,2.47-.3]) {
+            cylinder(d1=5.3,d2=5.5,h=6,$fn=RES);
+            cylinder(d=3,h=16,center=true,$fn=RES/2);
+        }
+        
+    }
+    translate([-13,0,CenterHeight])  rotate([0,-90,0]) {// M3 hole
+        // we want 3mm hole a little tight/force fit to be stiff
+        translate([0,0,-30]) cylinder(d=2.9,h=40,$fn=RES/2);
+        translate([0,0,-1]) if(withSpring)
+             cylinder(d=6,$fn=RES,h=10); // seat for OD 6mm spring
+        else cylinder(d1=5.3,d2=5.6,h=10,$fn=RES); // M3 sockethead
+    }
+    translate([17,0,CenterHeight]) idlerBrace(CR+.05);
 }
 
 module idlerClamp() difference() { idlerClampBody();
@@ -98,20 +117,21 @@ module baseTorus() rotate_extrude($fn=2*RES)
     translate([4.5,0]) pairY(1.5) circle(CR,$fn=RES);
 
 module screwBaseBody() translate([2,0,0]) hull() {
-    translate([0,0,CR]) pairX(16) pairY(10-CR) corner();
-    translate([-16,0,6]) pairY(5) corner();
-    translate([6,0,CenterHeight+2]) pairX(10) pairY(10-CR) corner();
+    translate([-7,0,CR]) pairX(23) pairY(10-CR) corner();
+    translate([-29,0,6]) pairY(6) corner();
+    translate([9-2,0,CenterHeight+2]) pairX(9) pairY(10-CR) corner();
+    translate([-13,0,CenterHeight+2])  pairY(7-CR) corner();
 }
 
 
 
 module armProxy() {
-    translate([0,0,23]) difference () {
+    *translate([0,0,CenterHeight]) difference () {
         cylinder(d=18,h=8.6+.2,$fn=36,center=true);
         cylinder(d=12,h=10,$fn=36,center=true); //diameter, to outside of teeth
     }
     translate([-30,0,-10]) cube([120,20,20],center=true);
-    translate([40,0,3+20]) pairY(6) cube([80,2,6],center=true);
+    translate([40,0,CenterHeight]) pairY(6) cube([80,2,BeltWidth],center=true);
     //%translate([8,0,0]) cube(20);  // 20mm to bottom of belt
     //%cube(4);  // M5 nuts often 4mm thick
 }

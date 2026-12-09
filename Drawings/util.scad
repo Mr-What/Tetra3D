@@ -92,7 +92,7 @@ module fan40mount(h=20) { %translate([0,0,-10]) fan40();
 module socketHeadHole(d,len,headD,headH,headLen,headDtop,slop=.2) {
     translate([0,0,-len]) cylinder(d=d+slop,h=len+.05,$fn=24);
     hull() {
-        #cylinder(d1=headD-slop/2,d2=headD+slop,h=headH,$fn=RES);
+        cylinder(d1=headD-slop/2,d2=headD+slop,h=headH,$fn=RES);
         translate([0,0,headLen-1])
             cylinder(d2=headDtop+slop,d1=1,h=1,$fn=RES);
     }

@@ -14,7 +14,7 @@ c60 = cos(60);
 BaseRadius = c60 * TowerRadius + dBaseRail;  // center of base rail to z axis
 
 // extra drawing, but with the end cutouts to make foot
-translate([0,-BaseRadius+50,0])
+%translate([0,-BaseRadius+50,0])
 rotate([90,90-RailTilt,-90]) translate([-20,0,0]) baseRail(40,.1);
 
 module tetraExtrusions(kerf=.1) for (a=[-120,0,120]) rotate(a) {

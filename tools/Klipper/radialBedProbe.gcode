@@ -1,6 +1,11 @@
 ; Generic.  Edit SET_PATTERN_SCALE command as needed
 ; 37 point hex grid goes out to radius=3.  Set SCALE to 1/3 desired radius
-SET_PATTERN_SCALE SCALE=23 ; envelope around 78mm for 271mm arms
+;SET_PATTERN_SCALE SCALE=23 ; envelope around 78mm for 271mm arms
+;SET_PATTERN_SCALE SCALE=26 ; envelope around 80?!?? 282mm arms ( I thought it would be bigger)
+; 282mm arms close to, but not quite vertical at 26*3=78.
+; I'm not sure what check limits are, but on 13 deg tilt, we should be able
+; to get vertical.
+SET_PATTERN_SCALE SCALE=29
 
 HOME
 G90 ; absolute positions

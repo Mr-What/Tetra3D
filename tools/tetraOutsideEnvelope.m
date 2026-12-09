@@ -20,6 +20,15 @@ function q = tetraOutsideEnvelope(pk,xyz)
     end
     %fprintf(1,'[%d, %d, %d] at tower pos [%d, %d, %d]\n',round(xyz),round(abc));
 
+    if sum(abc>pk.endstop)
+        q = 64;  % off rail, top
+        return
+    end
+    if min(abc) < 80
+        q=64;  % off-rail low
+        return
+    end
+    
     tooClose = tetra.envelope.tooClose;  % usually high, like 0.98
     % current prototype only swings about 15 degrees sideways. cos(75) ~= .26
     % a more free Heim joint might swing 30 degrees, cos(60) = .5

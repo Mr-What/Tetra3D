@@ -659,3 +659,71 @@ tilt_tangential: 0 , 0 , 0
 These changes reduce the calibration parameter rank from 18 to 15.
 
 
+### 261124
+
+Working on design for larger printer.
+Wheels are 5.5mm below carriage, but my M5 bolts
+are all partially threaded, so I cannot use nuts to space
+unless I get other M5 socketheads.
+Nuts are 3.5mm.
+Washers 1mm.
+With fuller thread I could use 1 nut, 2 washers
+
+Amazon has M5 30mm, black oxide (carbon steel?),
+$6/50. AliExpress $2.44/30.
+Might use Amazon for timeliness.
+Those ones are :\
+Thread Size ( Diameter ): 5 mm\
+Thread Pitch: 0.8 mm\
+Thread Length: 30 mm\
+Total Length ( Including Head ): 34.91 mm\
+Screw Head Style: Socket Cap Head\
+Head Diameter: 8.50 mm\
+Head Height: 4.91 mm\
+Screw Drive Style: Hex Drive 4.0 mm
+Alloy Steel 40Cr, Black Oxide Finish; Strength Grade of Screws : 12.9 Grade, Hardness: HRC 39-44, Tensile Strength: 1220 N/mm²
+
+Got a pretty bad print for mobile wheel carriage.
+Perhaps re-design circular instead of hex?
+
+### 261125
+
+|Printer          | IP |
+|-----------------|----|
+| Dan's SnapMaker | .58|
+| Voron           |.151|
+| ender3-01       | .50|
+| ender3-02       | .92|
+ 
+Tasks:
+ * cylinderical mobile wSheel mount
+ * See if I can place a screw in the stepper shaft area to the base extrusion
+ * Check dimensions of another extruder for the large printer
+ * Idler tensioners, large printer has middle of belt 18mm above extrusion edge, bottom of 6mm belt at 15mm
+
+Springs came in. I got yellow, nominal 15mm long, ID3, OD6.
+They are slightly longer, uncompressed, and actual OD closer to 5.8mm.
+Min idler tension screw length, 55mm, spring uncompressed.
+Try 50 or 60mm idler tension screws.
+
+### 261209
+
+Was calibrating after some updated parts, but one of
+my arms came unglued.
+I hope to get that repaired today, and working
+on re-calibration before Friday's Quelab show-and-tell.
+
+Started looking at design for next build.
+I did several trade-offs.
+My initial plan for 10 deg tilt seemed rather skinny.
+I'm settling towards 15 deg.
+This assumes 1500mm towers, close together at apex.
+Arms around 720mm.  Base around 670mm.
+Perhaps 370mm print envelope at base.
+![frame at 15 deg tilt](./pose15.png "Frame sketch, 15 deg tilt")
+![15 deg tilt envelope](./env15.png "print envelope, 15 deg tilt")
+
+![frame sketches](./pose.gif "Frame sketches")
+
+At 10 deg, I guess arms at 480 so I could use cheaper 500mm arms.  Base extrusions 450mm.
+But envelope is about 240mm.

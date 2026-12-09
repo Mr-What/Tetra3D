@@ -4,7 +4,7 @@
 %             Y - tangential direction
 %             Z - cross(X,Y), radial direction
 %
-%   pp   - config (.p) parameters
+%   pp   - config (.cfg) parameters
 %   aa   - delta angle output axis
 %   za   - effector height above bed output axis
 %
@@ -27,7 +27,7 @@ function [practical, physical, code, pk] = tetraEnvelope(pp,aa=[0:5:359],za=[0:5
     practical = physical;
     code = int16(physical);
     p = tetraGetParams(pp);
-    pk = p.k;
+    pk = p.kin;
     r = mean(pp.delta_radius)/2;
     r1=r;
     if bitand(tetra.plotFlags,4), disp('#r     angle    tower    reason'); end
@@ -92,25 +92,28 @@ function [r,code] = practicalLimit(pk,z,a,r)
     sa = sind(a);
     xy=[ca,sa];
     rLo = 1;
-    rHi = pk.base(3,2);  % nominal +Y(C) tower Y coordinate
+    dr = pk.base(3,2);  % nominal +Y(C) tower Y coordinate, delta_radius
+    rHi = dr;
+    code = 0;
     
-    % search for transition bounds
-    if tetraOutsideEnvelope(pk,[r*xy,z])
-        rHi = r;
-        rLo = r * 0.7;
-        while tetraOutsideEnvelope(pk,[rLo*xy,z])
-            rHi = rLo;
-            rLo = rLo * 0.7;
-        end
-    else
-        rLo=r;
-        rHi= r * 1.3;
-        while !tetraOutsideEnvelope(pk,[rHi*xy,z])
-            rLo=rHi;
-            rHi = rHi * 1.3;
+    while !tetraOutsideEnvelope(pk,[rHi*xy,z])
+        rHi = rHi * 1.3;
+        if rHi > 5*dr
+            code = 256;  % something very wrong.  non-physical
+            r=0;
+            return
         end
     end
-    code = 4;
+    if tetraOutsideEnvelope(pk,[xy,z])
+        code=128;  % something very wrong
+        r=0;
+        return
+    end
+    if tetraOutsideEnvelope(pk,[r*xy,z])
+        rHi = r;
+    else
+        rLo = r;
+    end
     
     % refine bounds
     while (rHi-rLo) > .1

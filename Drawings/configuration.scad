@@ -20,8 +20,13 @@ thickness = 3.6;
 
 // OpenBeam or Misumi. Currently only 15x15 mm, but there is a plan
 // to make models more parametric and allow 20x20 mm in the future.
-extrusion = 15;
+//extrusion = 15;
 
 // Placement for the NEMA17 stepper motors.
 motor_offset = 44;
 motor_length = 47;
+
+// some convenient utilities
+
+module mirrorZ(d) { translate([0,0,d]) children();
+    mirror([0,0,1]) translate([0,0,d]) children(); }
