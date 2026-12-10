@@ -10,24 +10,55 @@ module atNema17() translate([0,0,28]) rotate([180,0,0]) children();
 %atNema17() nema17();
 %overlays();
 
-dBolt=27;
-oBolt=[0,-2,0];
-module nema17mount() difference() {
+//#rotate([0,180,0]) cube(6);  // groove depth 6mm
+
+dBolt=27;                  
+module nema17mountBase() union() {
     hull() {
-        translate([0,0,15+10]) 
-            onNema17mountHoles() cylinder(r=5,h=3,$fn=RES);
-        translate(oBolt) pairY(dBolt-2) cylinder(r=9,h=3,$fn=RES);
+        pairY(dBolt-2) cylinder(r=9.9,h=3,$fn=RES);
+        translate([0,0,15+10]) onNema17mountHoles()
+            cylinder(r=5,h=3,$fn=RES);
     }
+    hull() {
+        translate([0,0,-10]) mirrorX(10) rotate([0,90,0])
+            cylinder(r1=9,r2=6,h=10,$fn=RES);
+        translate([0,0,8]) pairX(13) pairY(6)
+            cylinder(r=5,h=.1,$fn=RES/2);
+        #translate([0,0,26]) pairX(5) cylinder(r=14,h=.1,$fn=RES);
+        //pairY(dBolt-2) cylinder(r=9,h=3,$fn=RES);
+
+        //sphere(r=8,$fn=RES/2);
+        //translate([0,0,26]) cube([30,28,1],center=true);        
+    }
+    hull() {
+        translate([0,0,-10]) mirrorX(10) rotate([0,90,0])
+            cylinder(r1=9,r2=6,h=10,$fn=RES);
+        //translate([0,0,8]) pairX(13) pairY(6)
+        //    cylinder(r=5,h=.1,$fn=RES/2);
+        //#translate([0,0,26]) pairX(5) cylinder(r=14,h=.1,$fn=RES);
+        translate([0,0,6]) pairY(dBolt-4) cylinder(r=9,h=.1,$fn=RES);
+
+        //sphere(r=8,$fn=RES/2);
+        //translate([0,0,26]) cube([30,28,1],center=true);        
+    }
+}
+
+module nema17mount() difference() { nema17mountBase();
     
     translate([0,0,-1]) {
-        scale([1,1,4]) nema17holes();
-        onNema17mountHoles() cylinder(d1=1+M5head,d2=M5head-.05,h=1+15+9,$fn=RES);
-        translate(oBolt) pairY(dBolt) {
+        difference() { scale([1,1,4]) nema17holes();
+            onNema17mountHoles() cube([4,4,12],center=true); }
+        translate([0,0,6]) onNema17mountHoles() cylinder(d1=1+M5head,d2=M5head-.05,h=1+15+9-6,$fn=RES);
+        pairY(dBolt) {
             cylinder(d=4.95,h=20,$fn=RES/2);
+            
+            // slot depth 6, so 5mm thick would let us use 10mm bolt, 1mm slot bottom clearance
             translate([0,0,6]) cylinder(d1=M5head,d2=M5head+1,h=30,$fn=RES);
         }
         
     }
+    
+    #translate([0,0,-10]) rotate([90,0,0]) translate([0,0,-50]) ext20(100,.08);
     
     // belt clearance
     translate([0,0,15+2.5]) hull() {

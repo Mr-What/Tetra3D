@@ -727,3 +727,24 @@ Perhaps 370mm print envelope at base.
 
 At 10 deg, I guess arms at 480 so I could use cheaper 500mm arms.  Base extrusions 450mm.
 But envelope is about 240mm.
+
+Rough estimates: (base is extrusion len, approx)
+
+|tilt| arm| envelope | base | notes
+|----|----|---|------|---------------
+| 10 | 484|290|450|Near limit for cheaper 500mm arms
+| 11 | 531|320|493|Can do with full 500mm arms.  can get 3 base per 1500mm
+| 15 | 715|410|670|
+| 16 | 760|450|712|
+| 17 | 800|480|754|Limit to get 2 base from 1500mm ext
+
+Significant price jump after tilt 11.
+Will need over 4 1500mm extrusions, <b>and</b> 1000mm instead of 500mm tubes, which cost a lot more.
+
+Should I finish the 10 deg build?
+It has some advantage, 500mm stock arm OK.
+Will have significant tower movement for bed movement,
+could improve accuracy.
+
+Can build 17.
+Large base, but upper envelope at 400 shrinks down to around 230.  15 is only slightly better up high. 
