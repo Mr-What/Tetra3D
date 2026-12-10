@@ -1,6 +1,9 @@
 # Tetra3D
 #### [Development Notes](https://github.com/Mr-What/Tetra3D/blob/master/doc/Notes/NOTES.md "Tetra development notes")
 
+![Tetrahedral 3D printer](./doc/Notes/tetrahedral3Dprinter.jpg "Initial prototype, circa Jluy 2026")
+![Tetra3D QR](./doc/tetra3dQR.png "QR to root Tetra3D repo")
+
 ## Tetrahedral 3D printer
 
 An ideal tetrahedral delta model has all base legs the same length, where the virtual apex of the three
@@ -58,8 +61,6 @@ to have a tilt with respect to the bed.
 That tilt can be a calibration for imperfect tower
 construction, or allow for novel architecture, like
 the tetrahedral frame.
-
-![Tetrahedral 3D printer](./doc/Notes/tetrahedral3Dprinter.jpg "Initial prototype, circa Jluy 2026")
 
 The current model as implemented, can have a real dimensionality of 18.
 Base positions (6), tower angles (6), arm lengths(3), and endstop positions(3).
