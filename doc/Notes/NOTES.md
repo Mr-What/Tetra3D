@@ -733,10 +733,10 @@ Rough estimates: (base is extrusion len, approx)
 |tilt| arm| envelope | base | notes
 |----|----|---|------|---------------
 | 10 | 484|290|450|Near limit for cheaper 500mm arms
-| 11 | 531|320|493|Can do with full 500mm arms.  can get 3 base per 1500mm
-| 15 | 715|410|670|
-| 16 | 760|450|712|
-| 17 | 800|480|754|Limit to get 2 base from 1500mm ext
+| 11 | 531|320|488|Can do with full 500mm arms.  can get 3 base per 1500mm
+| 15 | 715|429|690| base from drawing
+| 16 | 760|455|673|Limit to get 2 base from 1500mm ext
+| 17 | 800|480|800| base from drawing, too long
 
 Significant price jump after tilt 11.
 Will need over 4 1500mm extrusions, <b>and</b> 1000mm instead of 500mm tubes, which cost a lot more.

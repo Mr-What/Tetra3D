@@ -24,22 +24,12 @@ module nema17mountBase() union() {
             cylinder(r1=9,r2=6,h=10,$fn=RES);
         translate([0,0,8]) pairX(13) pairY(6)
             cylinder(r=5,h=.1,$fn=RES/2);
-        #translate([0,0,26]) pairX(5) cylinder(r=14,h=.1,$fn=RES);
-        //pairY(dBolt-2) cylinder(r=9,h=3,$fn=RES);
-
-        //sphere(r=8,$fn=RES/2);
-        //translate([0,0,26]) cube([30,28,1],center=true);        
+        translate([0,0,26]) pairX(5) cylinder(r=14,h=.1,$fn=RES);
     }
     hull() {
         translate([0,0,-10]) mirrorX(10) rotate([0,90,0])
             cylinder(r1=9,r2=6,h=10,$fn=RES);
-        //translate([0,0,8]) pairX(13) pairY(6)
-        //    cylinder(r=5,h=.1,$fn=RES/2);
-        //#translate([0,0,26]) pairX(5) cylinder(r=14,h=.1,$fn=RES);
         translate([0,0,6]) pairY(dBolt-4) cylinder(r=9,h=.1,$fn=RES);
-
-        //sphere(r=8,$fn=RES/2);
-        //translate([0,0,26]) cube([30,28,1],center=true);        
     }
 }
 
@@ -64,6 +54,12 @@ module nema17mount() difference() { nema17mountBase();
     translate([0,0,15+2.5]) hull() {
         rotate([-90,0,0]) pairX(7) pairY(3)
             cylinder(r=2,h=50,$fn=RES/2);
+    }
+
+    // side bolt holes    
+    translate([0,0,-10]) mirrorX(15) rotate([0,90,0]) {
+        cylinder(d1=M5head-.06,d2=M5head+.5,h=6,$fn=RES);
+        cylinder(d=4.96,h=15,center=true,$fn=RES/2);
     }
 }
 

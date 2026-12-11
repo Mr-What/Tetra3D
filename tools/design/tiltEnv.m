@@ -23,7 +23,7 @@ for k=1:n
     hold off
     tetraPlotPose(cfg);
     fprintf(1,'%d base ext length estimate : %d\n',tilt(k),...
-            round(cfg.delta_radius * 1.85));
+            round((cfg.delta_radius+44) * 1.57));
 end
 
 hold off
@@ -35,6 +35,14 @@ plot(tilt,arm,'s-');
 plot(tilt,rd,'^-');
 legend('envelope radius','arm length','delta radius');
 
+% print a table with some useful stats
+disp('tilt|arm|envelope|base|notes');
+for k=1:n
+    c=cfgV(k);
+    fprintf(1,'%d | %d | %d | %d |\n',round([c.tilt_radial(1),...
+            c.arm_lengths(1), rEnv(k,1)*2, (c.delta_radius+44)*1.57]));
+end
+                                            
 %for k=1:n, hold off; tetraPlotPose(cfgV(k)); end
 
 % don't need this.  convert -reverse or -duplicate 1,-2-1 will do this.
