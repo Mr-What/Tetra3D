@@ -5,7 +5,6 @@
 
 RailTilt    =  16; // degrees
 TowerRadius = 465; // at z==0 to center of extrusion
-zApex       =1420; // apex height above table
 BaseExtLen  = 730; 
 dBaseRail   =   0; // center of base rail this far outside the tower base triangle
 
