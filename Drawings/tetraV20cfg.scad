@@ -39,7 +39,8 @@ module ext20(len,kerf=.08) linear_extrude(len) ext2020cutOutProfile(kerf);
 
 
 M5diam = 4.92;//4.88/2;
-M5head = 8.62;//8.5;  // 5mm head height, uses 4mm hex drive
+M5head = 8.62;//8.5;  // M5 socket head diameter
+M5headH = 5;    // 5mm socket head height, uses 4mm hex drive
 M3head = 5.36;
 M3diam = 2.94;
 

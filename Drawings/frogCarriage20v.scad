@@ -41,9 +41,9 @@ m5_head_radius = 8.62/2;//8.5/2;  // 5mm head height, uses 4mm hex drive
 hornAxisHeight = 13/2;
 
 
-frogCarriage();
+%frogCarriage();
 
-//%translate([wheel_dx+20*0,0,0]) mobileWheelMount(0);
+translate([wheel_dx+20*0,0,0]) mobileWheelMount(0);
 
 %overlays();  // Show wheels, belts, etc.
 
@@ -151,18 +151,16 @@ br = 7 + 2*dilation;
         rotate([0,90,0]) for (a=[-1,1]) {
           translate([0,boltSep*a,0])
             intersection() {
-              cylinder(h=18+99*abs(dilation),r=bthick*0.55,$fn=6);
+              cylinder(h=18+99*abs(dilation),r=bthick*0.55,$fn=RES);//6);
               cube([bthick,20,60],center=true);
             }
         }
     }
     if (dilation==0) { // this is the ACTUAL mount, not a socket, add screw holes
       translate([0,0,bthick-5.1]) wheelAxleHole5(0);
-      translate([0,0,bthick/2  ]) rotate([0,90,0]) {
-        for (i=[-boltSep,boltSep]) {
-          translate([0,i,-1]) wheelAxleHole(-0.1);
-        }
-      }
+      // remove countersink, use springs in these instead
+      translate([0,0,bthick/2  ]) rotate([0,90,0])
+        pairY(boltSep) translate([0,0,2]) wheelAxleHole(-0.1);
     }
   }
 }

@@ -27,7 +27,7 @@ verboseFlags.simplex=1;
 
 % cosine of angle that is too close to the tower, or the perpendicular of the tower
 % cosine of angle that is too close to the tangential direction for pivot hardware.
-% current heim joints swing about 17.5 deg sideways at best, cos(90-17.5)=.3
+% current heim joints swing about 17.7 deg sideways at best, cos(90-17.5)=.3
 tetra.envelope=struct('tooClose',.98,'tooSideways',.3);
 
 suppress_verbose_help_message(true);  % turn off help help at the bottom of help messages

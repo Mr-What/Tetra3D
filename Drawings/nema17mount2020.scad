@@ -8,7 +8,7 @@ include<tetraV20cfg.scad>
 use<nema17.scad>
 module atNema17() translate([0,0,28]) rotate([180,0,0]) children();
 %atNema17() nema17();
-%overlays();
+//%overlays();
 
 //#rotate([0,180,0]) cube(6);  // groove depth 6mm
 
@@ -38,17 +38,16 @@ module nema17mount() difference() { nema17mountBase();
     translate([0,0,-1]) {
         difference() { scale([1,1,4]) nema17holes();
             onNema17mountHoles() cube([4,4,12],center=true); }
-        translate([0,0,6]) onNema17mountHoles() cylinder(d1=1+M5head,d2=M5head-.05,h=1+15+9-6,$fn=RES);
-        pairY(dBolt) {
-            cylinder(d=4.95,h=20,$fn=RES/2);
-            
-            // slot depth 6, so 5mm thick would let us use 10mm bolt, 1mm slot bottom clearance
-            translate([0,0,6]) cylinder(d1=M5head,d2=M5head+1,h=30,$fn=RES);
+        translate([0,0,29-7]) onNema17mountHoles() 
+            rotate([180,0,0]) boltM3(headLen=16); 
         }
-        
-    }
+
+    // I have more 12's now, so use 7
+    // to clear 5mm head, max bottom thickness is 7 
+    translate([0, dBolt,7]) boltM5(headLen=15,dHead=.7);
+    translate([0,-dBolt,7]) boltM5();
     
-    #translate([0,0,-10]) rotate([90,0,0]) translate([0,0,-50]) ext20(100,.08);
+    translate([0,0,-10]) rotate([90,0,0]) translate([0,0,-50]) ext20(100,.08);
     
     // belt clearance
     translate([0,0,15+2.5]) hull() {

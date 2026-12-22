@@ -31,9 +31,11 @@ module apex() difference() {
         // Note: shift out 10 for half extrusion width, and
         // another 5 for plastic width.
         //    we can use 10mm bolts
-        //downTower(-5) rotate([90+RailTilt,0,0]) translate([0,0,15]) boltM5();
-        // No.  use washer on inside.
-        downTower(-5) rotate([90+RailTilt,0,0]) translate([0,0,30]) boltM5(40);
+        downTower(9) rotate([90+RailTilt,0,0]) translate([0,0,15]) boltM5();
+        //use washer on inside, hex-head to tighten, not socket
+        // at -7 we could use allen driver
+        downTower(-7-3) rotate([90+RailTilt,0,0]) 
+            cylinder(d=M3diam+.15,h=50+0*100,$fn=RES/2);
     }
     
     translate([0,0,-20]) hull() atTower()

@@ -18,7 +18,8 @@ module vertex() difference() {
     translate([0,0,BaseRailHeight]) {
         hull() {
             translate([0,0,-22]) {
-                translate([0,-48]) cylinder(r=8,h=70,$fn=RES);
+                translate([0,-45]) rotate([7,0,0])
+                    cylinder(r1=7, r2=10,h=60,$fn=RES);
                 translate([0,-75]) pairX(16) cylinder(r=6,h=1,$fn=RES);
             }
             translate([0,-77,18]) pairX(20) cylinder(r=6,h=1,$fn=RES);
@@ -44,7 +45,8 @@ module vertex() difference() {
         translate([0,0,BaseRailHeight]) {
             // These heads are hard to reach with screwdriver or hex wrench. 
             // we may need some hex-heads for this.
-            onRailCA( 58) rotate([0,90,-30]) translate([0,0,15]) washerM5(t=22);
+            onRailCA( 58) rotate([0,90,-30])
+                translate([0,0,15-3*0]) washerM5(t=22);
 
             onRailCA(100) rotate([0,90,-30]) translate([0,0,15]) washerM3();
             
@@ -58,7 +60,7 @@ module vertex() difference() {
         mirrorX(16) rotate([0,90,0]) boltM5(20);
 
     // inside tower bolts
-    for(dz=[3,36]) rotate([RailTilt,0,0]) translate([0,-10.3-5,BaseRailHeight+dz])
+    for(dz=[3,36]) rotate([RailTilt,0,0]) translate([0,-10.3-10,BaseRailHeight+dz])
         rotate([90,0,0]) boltM5();
 }
 

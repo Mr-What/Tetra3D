@@ -747,4 +747,31 @@ Will have significant tower movement for bed movement,
 could improve accuracy.
 
 Can build 17.
-Large base, but upper envelope at 400 shrinks down to around 230.  15 is only slightly better up high. 
+Large base, but upper envelope at 400 shrinks down to around 230.  15 is only slightly better up high.
+
+### 261219
+
+I decided to build at 16 deg tilt, since that is
+the largest integer tilt I can build which will let
+me get two base extrusions for each 1500mm extrusion.
+
+![16 deg frame](./tetraV20frame.jpg "16 deg tilt 1500mm tower frame")
+
+If my tower base radius is 465, as designed, I might
+subtract 10 for the radius lost at bed level, 15 for the carriage offset from the tower, and 30 for the offset at the effector, yielding an estimated delta radius of 410mm.
+I simulated a sweep of arm length for the 16 deg tilt frame:
+
+![16 deg envelope](./envelopeVsArm16.svg "Envelope vs. arm length")
+
+To optimize for envelope radius at the bed, I would want
+arms around 800mm.
+A little less that the 810 peak of the line, since
+I might be using a 20mm thick bed, in granite.
+However, I might want to give up some base radius
+to get more height.
+So I might want to use arms around 700 to 800mm.
+I'll try around 770mm.
+
+The implemented printer has arms near the peak envelope of 77mm radius for the 150mm max envelope Z curve on 1000mm towers.
+
+![13 deg envelope](./envelopeVsArm13.svg "Envelope vs. arm length")

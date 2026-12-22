@@ -9,6 +9,9 @@
 %
 % acosd(.99) ~= 8
 % acosd(.5) = 60  % that would be 90-60=30 from radial. Not much sideways freedom
+%
+% I measured the sideways angle where the M3 metal Heim joints start to bind at
+% a little less than 18 deg.
 function q = tetraOutsideEnvelope(pk,xyz)
     global tetra
     
